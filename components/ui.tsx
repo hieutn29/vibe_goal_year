@@ -16,7 +16,10 @@ export const inputClass =
   "w-full rounded-btn border border-line bg-card px-3 py-2 text-body text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-card border border-line bg-card p-6 shadow-soft ${className}`}>{children}</div>;
+  // Chỉ dùng padding mặc định khi className không tự đặt padding (p-*, sm:p-*...),
+  // vì Tailwind không đảm bảo class viết sau sẽ thắng class mặc định.
+  const pad = /(^|\s)([\w-]+:)*p-/.test(className) ? "" : "p-5 sm:p-6";
+  return <div className={`rounded-card border border-line bg-card shadow-soft ${pad} ${className}`}>{children}</div>;
 }
 
 export function ProgressBar({ value, label = true }: { value: number; label?: boolean }) {
@@ -81,7 +84,7 @@ export function Spinner({ className = "" }: { className?: string }) {
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-card border border-dashed border-line bg-card px-6 py-12 text-center">
+    <div className="rounded-card border border-dashed border-line bg-card px-4 py-10 text-center sm:px-6 sm:py-12">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icon.svg" alt="" className="mx-auto mb-4 h-12 w-12 opacity-70" />
       <p className="text-body font-semibold text-ink">{title}</p>

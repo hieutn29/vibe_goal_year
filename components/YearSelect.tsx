@@ -8,7 +8,7 @@ export function YearSelect({ year, years }: { year: number; years: number[] }) {
     <label className="flex items-center gap-2 text-caption text-muted">
       Năm
       <select
-        className="rounded-btn border border-line bg-card px-3 py-2 font-semibold text-ink focus:border-primary focus:outline-none"
+        className="rounded-btn border border-line bg-card px-3 py-2 text-body font-semibold text-ink focus:border-primary focus:outline-none"
         value={year}
         onChange={(e) => router.push(`${pathname}?year=${e.target.value}`)}
       >

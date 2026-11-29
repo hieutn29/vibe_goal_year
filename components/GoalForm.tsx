@@ -30,7 +30,7 @@ const SMART_NAMES: Record<SmartKey, string> = {
 
 function Group({ letter, title, hint, children }: { letter: string; title: string; hint: string; children: ReactNode }) {
   return (
-    <fieldset className="rounded-card border border-line bg-card p-5">
+    <fieldset className="min-w-0 rounded-card border border-line bg-card p-4 sm:p-5">
       <legend className="flex items-center gap-3 px-1">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
           {letter}
@@ -241,7 +241,7 @@ export function GoalForm({ goal, defaultYear }: { goal?: Goal; defaultYear: numb
             <p className="font-bold text-ink">Kiểm tra bằng AI</p>
             <p className="text-caption text-muted">AI chấm từng tiêu chí SMART (1–5 điểm) và gợi ý viết lại.</p>
           </div>
-          <button type="button" className={btn.secondary} onClick={checkWithAi} disabled={ai.loading}>
+          <button type="button" className={`${btn.secondary} w-full sm:w-auto`} onClick={checkWithAi} disabled={ai.loading}>
             {ai.loading && <Spinner />}
             {ai.loading ? "Đang kiểm tra…" : "Kiểm tra bằng AI"}
           </button>
@@ -266,7 +266,7 @@ export function GoalForm({ goal, defaultYear }: { goal?: Goal; defaultYear: numb
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${scoreColor(ai.result![k].score)}`}>
                     {ai.result![k].score}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-caption font-semibold text-ink">{k} – {SMART_NAMES[k]}</p>
                     <p className="text-caption text-muted">{ai.result![k].reason}</p>
                   </div>
@@ -287,9 +287,9 @@ export function GoalForm({ goal, defaultYear }: { goal?: Goal; defaultYear: numb
         )}
       </Card>
 
-      <div className="flex flex-wrap justify-end gap-3">
-        <Link href={goal ? `/goals/${goal.id}` : "/goals"} className={btn.secondary}>Huỷ</Link>
-        <button type="submit" className={`${btn.primary} px-6`} disabled={saving}>
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <Link href={goal ? `/goals/${goal.id}` : "/goals"} className={`${btn.secondary} py-3 sm:py-2`}>Huỷ</Link>
+        <button type="submit" className={`${btn.primary} px-6 py-3 sm:py-2`} disabled={saving}>
           {saving && <Spinner />}
           {goal ? "Lưu thay đổi" : "Tạo mục tiêu"}
         </button>

@@ -39,7 +39,7 @@ export default async function GoalDetailPage({ params }: { params: Promise<{ id:
   ];
 
   return (
-    <div className="mx-auto max-w-content px-4 py-12">
+    <div className="mx-auto max-w-content px-4 py-8 sm:py-12">
       <Link href={`/goals?year=${goal.year}`} className="text-caption font-semibold text-primary hover:underline">
         ← Mục tiêu năm {goal.year}
       </Link>
@@ -47,9 +47,9 @@ export default async function GoalDetailPage({ params }: { params: Promise<{ id:
       {/* Header */}
       <Card className="mt-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-page-title text-ink">{goal.title}</h1>
+              <h1 className="break-words text-[26px] font-bold leading-[34px] text-ink sm:text-page-title">{goal.title}</h1>
               <StatusBadge status={goal.status} />
             </div>
             <p className="mt-1 text-muted">
@@ -65,7 +65,7 @@ export default async function GoalDetailPage({ params }: { params: Promise<{ id:
       </Card>
 
       {/* SMART + chart */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <Card>
           <h2 className="text-lg font-bold text-ink">5 phần SMART</h2>
           <dl className="mt-4 space-y-4">
@@ -74,9 +74,9 @@ export default async function GoalDetailPage({ params }: { params: Promise<{ id:
                 <dt className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
                   {s.k}
                 </dt>
-                <dd>
+                <dd className="min-w-0">
                   <p className="text-caption font-semibold text-ink">{s.name}</p>
-                  <p className="text-muted">{s.body}</p>
+                  <p className="whitespace-pre-line break-words text-muted">{s.body}</p>
                 </dd>
               </div>
             ))}

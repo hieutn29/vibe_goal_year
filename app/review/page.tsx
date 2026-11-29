@@ -19,7 +19,7 @@ type Row = Goal & {
 };
 
 export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ year?: string }> }) {
-  if (!isSupabaseConfigured) return <div className="mx-auto max-w-content px-4 py-12"><SetupNotice /></div>;
+  if (!isSupabaseConfigured) return <div className="mx-auto max-w-content px-4 py-8 sm:py-12"><SetupNotice /></div>;
   const year = parseYear((await searchParams).year);
   const { supabase } = await requireUser("/review");
 
@@ -41,7 +41,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const count = (r: string) => items.filter((i) => i.review?.result === r).length;
 
   return (
-    <div className="mx-auto max-w-content px-4 py-12">
+    <div className="mx-auto max-w-content px-4 py-8 sm:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-page-title text-ink">Tổng kết năm {year}</h1>
@@ -64,22 +64,22 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
         </div>
       ) : (
         <>
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-            <Card className="p-5">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            <Card className="p-4 sm:p-5">
               <p className="text-caption text-muted">Đã tổng kết</p>
-              <p className="mt-1 text-3xl font-bold text-ink">{items.filter((i) => i.review).length}/{items.length}</p>
+              <p className="mt-1 text-2xl font-bold text-ink sm:text-3xl">{items.filter((i) => i.review).length}/{items.length}</p>
             </Card>
-            <Card className="p-5">
+            <Card className="p-4 sm:p-5">
               <p className="text-caption text-muted">Đạt</p>
-              <p className="mt-1 text-3xl font-bold text-success">{count("achieved")}</p>
+              <p className="mt-1 text-2xl font-bold text-success sm:text-3xl">{count("achieved")}</p>
             </Card>
-            <Card className="p-5">
+            <Card className="p-4 sm:p-5">
               <p className="text-caption text-muted">Đạt một phần</p>
-              <p className="mt-1 text-3xl font-bold text-warning">{count("partial")}</p>
+              <p className="mt-1 text-2xl font-bold text-warning sm:text-3xl">{count("partial")}</p>
             </Card>
-            <Card className="p-5">
+            <Card className="p-4 sm:p-5">
               <p className="text-caption text-muted">Chưa đạt</p>
-              <p className="mt-1 text-3xl font-bold text-danger">{count("missed")}</p>
+              <p className="mt-1 text-2xl font-bold text-danger sm:text-3xl">{count("missed")}</p>
             </Card>
           </div>
 
@@ -87,7 +87,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
             <YearSummary year={year} />
           </div>
 
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div className="mt-6 grid gap-6 md:grid-cols-2 [&>*]:min-w-0">
             {items.map((i) => (
               <ReviewCard
                 key={i.goal.id + (i.review?.id ?? "")}

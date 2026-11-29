@@ -92,8 +92,8 @@ export function ReviewCard({
   return (
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <Link href={`/goals/${goal.id}`} className="text-lg font-bold text-ink hover:text-primary">
+        <div className="min-w-0">
+          <Link href={`/goals/${goal.id}`} className="break-words text-lg font-bold text-ink hover:text-primary">
             {goal.title}
           </Link>
           <p className="text-caption text-muted">
@@ -121,7 +121,7 @@ export function ReviewCard({
                 setResult(r);
                 setResultError("");
               }}
-              className={`rounded-btn border px-2 py-2 text-caption font-semibold transition-colors ${
+              className={`min-h-[44px] rounded-btn border px-1.5 py-2 text-caption font-semibold leading-tight transition-colors sm:px-2 ${
                 result === r ? RESULT_STYLE[r].active : "border-line bg-card text-muted hover:border-ink"
               }`}
             >

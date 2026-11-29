@@ -25,11 +25,18 @@ export function ProgressChart({
   const maxValue = Math.max(target, ...checkins.map((c) => Number(c.current_value)));
 
   return (
-    <div className="h-72 w-full" role="img" aria-label={`Biểu đồ check-in theo tháng, đích ${target} ${unit}`}>
+    <div className="h-60 w-full sm:h-72" role="img" aria-label={`Biểu đồ check-in theo tháng, đích ${target} ${unit}`}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 16, right: 16, bottom: 0, left: -8 }}>
+        <LineChart data={data} margin={{ top: 16, right: 8, bottom: 0, left: -8 }}>
           <CartesianGrid stroke="#E2E8F0" vertical={false} />
-          <XAxis dataKey="month" tick={{ fill: "#475569", fontSize: 12 }} tickLine={false} axisLine={{ stroke: "#E2E8F0" }} />
+          <XAxis
+            dataKey="month"
+            tick={{ fill: "#475569", fontSize: 12 }}
+            tickLine={false}
+            axisLine={{ stroke: "#E2E8F0" }}
+            interval="preserveStartEnd"
+            minTickGap={4}
+          />
           <YAxis
             domain={[0, Math.ceil(maxValue * 1.1)]}
             tick={{ fill: "#475569", fontSize: 12 }}

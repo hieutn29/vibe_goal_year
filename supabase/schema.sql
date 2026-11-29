@@ -45,6 +45,10 @@ create table if not exists ai_usage (
   primary key (user_id, day)
 );
 
+-- Cấp quyền cho người dùng đã đăng nhập (RLS bên dưới vẫn giới hạn theo từng user).
+-- Project Supabase mới không tự cấp quyền cho bảng tạo bằng SQL.
+grant select, insert, update, delete on goals, checkins, yearly_reviews, ai_usage to authenticated;
+
 alter table goals enable row level security;
 alter table checkins enable row level security;
 alter table yearly_reviews enable row level security;

@@ -39,8 +39,8 @@ export function ConfirmDialog({
         <h2 id="confirm-title" className="text-lg font-bold text-ink">
           {title}
         </h2>
-        <p className="mt-2 text-caption text-muted">{message}</p>
-        <div className="mt-6 flex justify-end gap-2">
+        <p className="mt-2 break-words text-caption text-muted">{message}</p>
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button type="button" className={btn.secondary} onClick={onCancel} disabled={busy} autoFocus>
             Huỷ
           </button>

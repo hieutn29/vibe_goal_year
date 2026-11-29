@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Mục tiêu của tôi" };
 type GoalWithCheckins = Goal & { checkins: Pick<Checkin, "month" | "current_value">[] };
 
 export default async function GoalsPage({ searchParams }: { searchParams: Promise<{ year?: string }> }) {
-  if (!isSupabaseConfigured) return <div className="mx-auto max-w-content px-4 py-12"><SetupNotice /></div>;
+  if (!isSupabaseConfigured) return <div className="mx-auto max-w-content px-4 py-8 sm:py-12"><SetupNotice /></div>;
   const year = parseYear((await searchParams).year);
   const { supabase } = await requireUser("/goals");
 
@@ -35,7 +35,7 @@ export default async function GoalsPage({ searchParams }: { searchParams: Promis
   const doneCount = goals.filter((g) => g.status === "done" || progressPercent(g, g.checkins) >= 100).length;
 
   return (
-    <div className="mx-auto max-w-content px-4 py-12">
+    <div className="mx-auto max-w-content px-4 py-8 sm:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-page-title text-ink">Mục tiêu của tôi</h1>
@@ -56,18 +56,18 @@ export default async function GoalsPage({ searchParams }: { searchParams: Promis
       )}
 
       {goals.length > 0 && (
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Card className="p-5">
-            <p className="text-caption text-muted">Số mục tiêu</p>
-            <p className="mt-1 text-3xl font-bold text-ink">{goals.length}</p>
+        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+          <Card className="p-3 sm:p-5">
+            <p className="text-xs text-muted sm:text-caption">Số mục tiêu</p>
+            <p className="mt-1 text-2xl font-bold text-ink sm:text-3xl">{goals.length}</p>
           </Card>
-          <Card className="p-5">
-            <p className="text-caption text-muted">Tiến độ trung bình</p>
-            <p className="mt-1 text-3xl font-bold text-primary">{avg}%</p>
+          <Card className="p-3 sm:p-5">
+            <p className="text-xs text-muted sm:text-caption">Tiến độ trung bình</p>
+            <p className="mt-1 text-2xl font-bold text-primary sm:text-3xl">{avg}%</p>
           </Card>
-          <Card className="p-5">
-            <p className="text-caption text-muted">Đã hoàn thành</p>
-            <p className="mt-1 text-3xl font-bold text-success">{doneCount}</p>
+          <Card className="p-3 sm:p-5">
+            <p className="text-xs text-muted sm:text-caption">Đã hoàn thành</p>
+            <p className="mt-1 text-2xl font-bold text-success sm:text-3xl">{doneCount}</p>
           </Card>
         </div>
       )}
@@ -86,16 +86,16 @@ export default async function GoalsPage({ searchParams }: { searchParams: Promis
                 <Link
                   key={g.id}
                   href={`/goals/${g.id}`}
-                  className="group flex flex-col rounded-card border border-line bg-card p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-primary"
+                  className="group flex min-w-0 flex-col rounded-card border border-line bg-card p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-primary sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="font-bold text-ink group-hover:text-primary">{g.title}</h2>
+                    <h2 className="min-w-0 break-words font-bold text-ink group-hover:text-primary">{g.title}</h2>
                     <StatusBadge status={g.status} />
                   </div>
                   <p className="mt-2 line-clamp-2 text-caption text-muted">{g.specific}</p>
                   <div className="mt-auto pt-5">
                     <ProgressBar value={pct} />
-                    <div className="mt-3 flex justify-between text-caption text-muted">
+                    <div className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1 text-caption text-muted">
                       <span>
                         {last ? formatNumber(last.current_value) : 0} / {formatNumber(g.target_value)} {g.unit}
                       </span>

@@ -28,7 +28,7 @@ export function YearSummary({ year }: { year: number }) {
           <p className="font-bold text-ink">Nhận xét cả năm {year} của AI</p>
           <p className="text-caption text-muted">Đã đạt gì, còn thiếu gì, nên làm gì năm sau.</p>
         </div>
-        <button type="button" className={btn.primary} onClick={run} disabled={state.loading}>
+        <button type="button" className={`${btn.primary} w-full sm:w-auto`} onClick={run} disabled={state.loading}>
           {state.loading && <Spinner />}
           {state.loading ? "Đang viết…" : state.text ? "Viết lại" : "Tóm tắt cả năm"}
         </button>

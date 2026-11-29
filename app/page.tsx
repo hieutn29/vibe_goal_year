@@ -19,7 +19,7 @@ const STEPS = [
 
 function TargetIllustration() {
   return (
-    <svg viewBox="0 0 320 320" className="h-auto w-full max-w-[340px]" role="img" aria-label="Hình minh hoạ bia ngắm GoalYear">
+    <svg viewBox="0 0 320 320" className="h-auto w-full max-w-[240px] sm:max-w-[300px] md:max-w-[340px]" role="img" aria-label="Hình minh hoạ bia ngắm GoalYear">
       <circle cx="160" cy="160" r="150" fill="#CCFBF1" />
       <circle cx="160" cy="160" r="118" fill="none" stroke="#0F766E" strokeWidth="18" />
       <circle cx="160" cy="160" r="70" fill="none" stroke="#0F766E" strokeWidth="18" />
@@ -40,19 +40,19 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid max-w-content items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-20">
+      <section className="mx-auto grid max-w-content items-center gap-8 px-4 py-10 sm:py-12 md:grid-cols-2 md:gap-10 md:py-20">
         <div>
           <span className="inline-flex rounded-full bg-accent-light px-3 py-1 text-caption font-semibold text-warning">
             Công cụ mục tiêu năm theo SMART
           </span>
-          <h1 className="mt-4 text-[36px] font-bold leading-[44px] text-ink md:text-[44px] md:leading-[52px]">
+          <h1 className="mt-4 text-[30px] font-bold leading-[38px] text-ink sm:text-[36px] sm:leading-[44px] md:text-[44px] md:leading-[52px]">
             Đặt mục tiêu rõ ràng, <span className="text-primary">nhìn lại cả năm.</span>
           </h1>
           <p className="mt-4 text-body text-muted">
             GoalYear giúp bạn biến những dự định mơ hồ thành mục tiêu SMART, check-in mỗi tháng để không bỏ quên, và
             cuối năm biết chính xác mình đã đạt được gì.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/goals/new" className={`${btn.primary} px-6 py-3 text-body`}>
               Bắt đầu đặt mục tiêu
             </Link>
@@ -67,7 +67,7 @@ export default function HomePage() {
       </section>
 
       {/* Video */}
-      <section className="bg-card py-16">
+      <section className="bg-card py-12 sm:py-16">
         <div className="mx-auto max-w-content px-4">
           <h2 className="text-center text-section-title text-ink">Học cách đặt mục tiêu SMART trong vài phút</h2>
           <p className="mx-auto mt-2 max-w-2xl text-center text-muted">
@@ -88,7 +88,7 @@ export default function HomePage() {
       </section>
 
       {/* SMART */}
-      <section className="mx-auto max-w-content px-4 py-16">
+      <section className="mx-auto max-w-content px-4 py-12 sm:py-16">
         <h2 className="text-center text-section-title text-ink">5 tiêu chí SMART</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {SMART.map((s) => (
@@ -105,12 +105,12 @@ export default function HomePage() {
       </section>
 
       {/* Steps */}
-      <section className="bg-card py-16">
+      <section className="bg-card py-12 sm:py-16">
         <div className="mx-auto max-w-content px-4">
           <h2 className="text-center text-section-title text-ink">Cách GoalYear hoạt động</h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-card border border-line p-6">
+              <li key={s.title} className="rounded-card border border-line p-5 sm:p-6">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-bold text-ink">
                   {i + 1}
                 </span>
@@ -123,8 +123,8 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-content px-4 py-16">
-        <div className="rounded-card bg-primary px-6 py-12 text-center text-white">
+      <section className="mx-auto max-w-content px-4 py-12 sm:py-16">
+        <div className="rounded-card bg-primary px-5 py-10 text-center text-white sm:px-6 sm:py-12">
           <h2 className="text-section-title">Năm nay, hãy để mục tiêu của bạn thật rõ ràng</h2>
           <p className="mx-auto mt-2 max-w-xl text-primary-light">Miễn phí, chỉ cần một tài khoản email.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

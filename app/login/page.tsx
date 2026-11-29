@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Đăng nhập" };
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const next = safeNext((await searchParams).next);
   if (!isSupabaseConfigured) {
-    return <div className="mx-auto max-w-md px-4 py-12"><SetupNotice /></div>;
+    return <div className="mx-auto max-w-md px-4 py-8 sm:py-12"><SetupNotice /></div>;
   }
   if (await getUser()) redirect(next);
   return <AuthForm mode="login" next={next} />;

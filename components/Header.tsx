@@ -41,7 +41,7 @@ export function Header({ email }: { email: string | null }) {
       <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-4">
         <Link href="/" aria-label="GoalYear – về trang chủ" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="GoalYear" className="h-9 w-auto" />
+          <img src="/logo.svg" alt="GoalYear" className="h-8 w-auto sm:h-9" />
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
@@ -49,7 +49,7 @@ export function Header({ email }: { email: string | null }) {
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded-btn px-3 py-2 text-caption font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-btn px-2.5 py-2 text-caption font-medium transition-colors lg:px-3 ${
                 isActive(l.href) ? "bg-primary-light text-primary-dark" : "text-muted hover:text-primary"
               }`}
             >
@@ -58,14 +58,18 @@ export function Header({ email }: { email: string | null }) {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
-          {email && <span className="max-w-[180px] truncate text-caption text-muted">{email}</span>}
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
+          {email && (
+            <span className="hidden max-w-[180px] truncate text-caption text-muted lg:inline" title={email}>
+              {email}
+            </span>
+          )}
           {authButton}
         </div>
 
         <button
           type="button"
-          className="rounded-btn p-2 text-ink md:hidden"
+          className="-mr-2 rounded-btn p-2 text-ink md:hidden"
           aria-label={open ? "Đóng menu" : "Mở menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -91,7 +95,7 @@ export function Header({ email }: { email: string | null }) {
             </Link>
           ))}
           <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3">
-            <span className="truncate text-caption text-muted">{email ?? "Chưa đăng nhập"}</span>
+            <span className="min-w-0 truncate text-caption text-muted">{email ?? "Chưa đăng nhập"}</span>
             {authButton}
           </div>
         </div>

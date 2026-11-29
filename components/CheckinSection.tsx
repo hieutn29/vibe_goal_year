@@ -101,17 +101,45 @@ export function CheckinSection({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       <Card className="overflow-hidden p-0">
-        <div className="border-b border-line px-6 py-4">
+        <div className="border-b border-line px-5 py-4 sm:px-6">
           <h2 className="text-lg font-bold text-ink">Danh sách check-in</h2>
         </div>
         {sorted.length === 0 ? (
-          <div className="p-6">
-            <EmptyState title="Chưa có check-in nào. Hãy nhập giá trị tháng này ở form bên cạnh." />
+          <div className="p-5 sm:p-6">
+            <EmptyState title="Chưa có check-in nào. Hãy nhập giá trị tháng này ở form thêm check-in." />
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          {/* Điện thoại: danh sách thẻ, không phải cuộn ngang */}
+          <ul className="divide-y divide-line sm:hidden">
+            {sorted.map((c) => (
+              <li key={c.id} className={`px-5 py-4 ${editingId === c.id ? "bg-primary-light/40" : ""}`}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold text-ink">Tháng {c.month}</span>
+                  <span className="text-caption text-muted">
+                    {Math.min(100, Math.round((Number(c.current_value) / target) * 100))}% đích
+                  </span>
+                </div>
+                <p className="mt-1 text-ink">{formatNumber(c.current_value)} {unit}</p>
+                {c.note && <p className="mt-1 break-words text-caption text-muted">{c.note}</p>}
+                <div className="mt-3 flex gap-2">
+                  <button type="button" className={`${btn.secondary} flex-1`} onClick={() => startEdit(c)}>
+                    Sửa
+                  </button>
+                  <button
+                    type="button"
+                    className={`${btn.secondary} flex-1 text-danger hover:border-danger hover:text-danger`}
+                    onClick={() => setToDelete(c)}
+                  >
+                    Xoá
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[480px] text-left text-caption">
               <thead className="bg-page text-muted">
                 <tr>
@@ -128,7 +156,7 @@ export function CheckinSection({
                     <td className="px-6 py-3 font-semibold text-ink">Tháng {c.month}</td>
                     <td className="px-3 py-3 text-ink">{formatNumber(c.current_value)} {unit}</td>
                     <td className="px-3 py-3 text-muted">{Math.min(100, Math.round((Number(c.current_value) / target) * 100))}%</td>
-                    <td className="max-w-[220px] px-3 py-3 text-muted">{c.note || "—"}</td>
+                    <td className="max-w-[220px] break-words px-3 py-3 text-muted">{c.note || "—"}</td>
                     <td className="whitespace-nowrap px-6 py-3 text-right">
                       <button type="button" className="font-semibold text-primary hover:underline" onClick={() => startEdit(c)}>
                         Sửa
@@ -142,6 +170,7 @@ export function CheckinSection({
               </tbody>
             </table>
           </div>
+          </>
         )}
       </Card>
 

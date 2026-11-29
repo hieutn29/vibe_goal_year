@@ -74,7 +74,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next: string }) {
 
   const isLogin = mode === "login";
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
+    <div className="mx-auto max-w-md px-4 py-8 sm:py-12">
       <Card>
         <h1 className="text-page-title text-ink">{isLogin ? "Đăng nhập" : "Đăng ký"}</h1>
         <p className="mt-1 text-caption text-muted">

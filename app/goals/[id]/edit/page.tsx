@@ -13,7 +13,7 @@ export default async function EditGoalPage({ params }: { params: Promise<{ id: s
   const { data: goal } = await supabase.from("goals").select("*").eq("id", id).maybeSingle();
   if (!goal) notFound();
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12">
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
       <h1 className="text-page-title text-ink">Sửa mục tiêu</h1>
       <p className="mb-8 mt-1 text-muted">{(goal as Goal).title}</p>
       <GoalForm goal={goal as Goal} defaultYear={(goal as Goal).year} />

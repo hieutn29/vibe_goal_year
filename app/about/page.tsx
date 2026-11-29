@@ -23,7 +23,7 @@ const TECH = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-content px-4 py-12">
+    <div className="mx-auto max-w-content px-4 py-8 sm:py-12">
       <h1 className="text-page-title text-ink">Về GoalYear</h1>
       <p className="mt-2 text-muted">Đặt mục tiêu rõ ràng, nhìn lại cả năm.</p>
 
@@ -41,7 +41,7 @@ export default function AboutPage() {
             vào cuối năm. Biểu tượng bia ngắm với chấm vàng ở giữa nhắc bạn luôn hướng về đích.
           </p>
         </div>
-        <div className="flex justify-center rounded-card border border-line bg-card p-8 shadow-soft">
+        <div className="flex justify-center rounded-card border border-line bg-card p-6 shadow-soft sm:p-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="Logo GoalYear" className="w-full max-w-[220px]" />
         </div>
@@ -72,7 +72,7 @@ export default function AboutPage() {
         <h2 className="text-section-title text-ink">Công nghệ sử dụng</h2>
         <div className="mt-6 overflow-hidden rounded-card border border-line bg-card">
           {TECH.map(([name, desc], i) => (
-            <div key={name} className={`flex flex-col gap-1 px-6 py-4 sm:flex-row sm:gap-6 ${i ? "border-t border-line" : ""}`}>
+            <div key={name} className={`flex flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-6 sm:px-6 ${i ? "border-t border-line" : ""}`}>
               <span className="w-36 shrink-0 font-semibold text-primary">{name}</span>
               <span className="text-muted">{desc}</span>
             </div>
@@ -88,8 +88,8 @@ export default function AboutPage() {
             do tác giả đồ án đặt ra, không bán hàng và không thu phí.
           </p>
           <ul className="mt-4 space-y-1 text-caption text-muted">
-            <li>Tác giả: <em>(điền họ tên của bạn)</em></li>
-            <li>Lớp / khoá: <em>(điền thông tin khoá học)</em></li>
+            <li>Tác giả: <em>Trần Ngọc Hiếu</em></li>
+            <li>Lớp / khoá: <em>KHTN_AVC1_317C7N</em></li>
             <li>Mã nguồn: <em>(điền link GitHub Public)</em></li>
           </ul>
         </Card>
