@@ -2,9 +2,9 @@
 
 Website đặt mục tiêu năm theo tiêu chí SMART, check-in hàng tháng và tổng kết cuối năm. Đồ án cuối khoá vibe coding.
 
-- Link website: _(điền sau khi deploy)_
+- Link website: https://vibe-goal-year.vercel.app/
 - Link GitHub: https://github.com/hieutn29/vibe_goal_year
-
+- Tài khoản demo: demo@goalyear.app - demo@123
 ## Mô tả dự án
 
 - **Lĩnh vực:** công cụ quản lý mục tiêu cá nhân.

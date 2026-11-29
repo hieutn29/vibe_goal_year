@@ -90,7 +90,7 @@ export default function AboutPage() {
           <ul className="mt-4 space-y-1 text-caption text-muted">
             <li>Tác giả: <em>Trần Ngọc Hiếu</em></li>
             <li>Lớp / khoá: <em>KHTN_AVC1_317C7N</em></li>
-            <li>Mã nguồn: <em>(điền link GitHub Public)</em></li>
+            <li>Mã nguồn: <em>https://github.com/hieutn29/vibe_goal_year</em></li>
           </ul>
         </Card>
       </section>
