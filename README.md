@@ -7,7 +7,7 @@ Website đặt mục tiêu năm theo tiêu chí SMART, check-in hàng tháng và
 - Tài khoản demo: demo@goalyear.app - demo@123
 ## Mô tả dự án
 
-- **Lĩnh vực:** công cụ quản lý mục tiêu cá nhân.
+- **Lĩnh vực:** Công cụ quản lý mục tiêu cá nhân.
 - **Thương hiệu:** GoalYear (hư cấu), logo ở `public/logo.svg`.
 - **Người dùng:** cá nhân muốn đặt và theo dõi mục tiêu cả năm.
 
