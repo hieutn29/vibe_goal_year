@@ -58,3 +58,7 @@ create policy "own goals" on goals for all using (user_id = auth.uid()) with che
 create policy "own checkins" on checkins for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own reviews" on yearly_reviews for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own ai usage" on ai_usage for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Hàm cho cron /api/keep-alive (giữ project gói Free không bị tạm dừng). Xem supabase/keep-alive.sql.
+create or replace function public.keep_alive() returns timestamptz language sql stable as $$ select now() $$;
+grant execute on function public.keep_alive() to anon, authenticated;
